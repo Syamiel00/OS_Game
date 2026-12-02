@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="carbon">
+<title>CIT0623 Chapter 1: Introduction to Operating Systems — Interactive Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Carbon style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f4f4f4;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #e0e0e0;
+
+  --on-surface: #161616;
+  --on-surface-variant: #525252;
+
+  --outline: #8d8d8d;
+  --outline-variant: #e0e0e0;
+
+  --primary: #0f62fe;
+  --primary-hover: #0043ce;
+  --on-primary: #ffffff;
+  --primary-container: #d0e2ff;
+  --on-primary-container: #161616;
+  --secondary: #6f6f6f;
+  --tertiary: #198038;
+  --tertiary-container: #defbe6;
+  --error: #da1e28;
+  --error-container: #fff1f1;
+  --on-error: #ffffff;
+
+  --data-1: #0f62fe;
+  --data-2: #6929c4;
+  --data-3: #005d5d;
+  --data-4: #9f1853;
+  --data-context: #8d8d8d;
+
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --shadow-1: 0 2px 6px rgba(0, 0, 0, 0.1);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --rule: 1px solid var(--outline-variant);
+  --rule-strong: 1px solid var(--outline);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+  --state-bar-info: 3px solid var(--primary);
+  --state-bar-success: 3px solid var(--tertiary);
+  --state-bar-error: 3px solid var(--error);
+
+  /* 3. Shared tokens */
+  --positive: #198038;
+  --warning: #8e6a00;
+  --focus: #0f62fe;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+  --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+  --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography utilities */
+.label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--on-surface-variant);
+  display: block;
+}
+
+.headline-display {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--on-surface);
+}
+.headline-display strong { font-weight: 600; }
+
+.headline-section {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 300;
+  line-height: 1.18;
+  margin: 0;
+  color: var(--on-surface);
+}
+.headline-section strong { font-weight: 600; }
+
+.subhead {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.prose {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--on-surface);
+}
+.prose-muted {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--on-surface-variant);
+}
+
+.key-value {
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carbon layers & rules */
+.layer {
+  background: var(--surface-container);
+  border-radius: 0;
+  padding: var(--space-lg);
+}
+.layer .layer {
+  background: var(--surface-container-high);
+}
+
+.section-block {
+  display: grid;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: var(--rule);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-md);
+}
+
+.section-header-text {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Masthead / Hero */
+.masthead {
+  display: grid;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+.masthead-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+}
+
+.course-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded-full);
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 500;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.metric-tile {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.metric-tile:hover {
+  background: var(--surface-container-high);
+}
+.metric-tile.key-tile {
+  border-bottom: var(--indicator);
+}
+
+/* Buttons (Carbon: square corners, 48px/40px height, left-aligned label, right room) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+  border-radius: 0;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-compact {
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-md);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+.btn-secondary {
+  background: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  padding-inline: var(--space-sm);
+}
+.btn-ghost:hover {
+  background: var(--surface-container);
+}
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Tabs */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: var(--rule);
+}
+.tab-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover {
+  color: var(--on-surface);
+  background: var(--surface-container);
+}
+.tab-btn.is-active {
+  color: var(--on-surface);
+  font-weight: 600;
+  border-bottom: var(--indicator);
+}
+
+/* Asymmetric 2-column grids */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-grid-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+/* Container-aware inner wrapper */
+.card-wrapper { container-type: inline-size; }
+.card-inner {
+  display: grid;
+  gap: var(--space-md);
+}
+@container (min-width: 520px) {
+  .card-inner-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Interactive Layer Stack (Section 1) */
+.stack-list {
+  display: grid;
+  gap: var(--space-xs);
+}
+.stack-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  min-height: 56px;
+  background: var(--surface-container);
+  border: 0;
+  border-left: 3px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.stack-btn:hover {
+  background: var(--surface-container-high);
+}
+.stack-btn.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-left: 3px solid var(--primary);
+}
+.stack-idx {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.stack-btn.is-active .stack-idx {
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+
+/* Definition list / comparison rows */
+.spec-list {
+  display: grid;
+  gap: 0;
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: var(--rule);
+  align-items: baseline;
+}
+.spec-row:first-child { border-top: 0; padding-top: 0; }
+
+/* Notification strip */
+.callout-strip {
+  background: var(--surface-container);
+  border-left: var(--state-bar-info);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.callout-strip.is-success {
+  border-left: var(--state-bar-success);
+  background: var(--tertiary-container);
+}
+.callout-strip.is-error {
+  border-left: var(--state-bar-error);
+  background: var(--error-container);
+}
+
+/* Boot Stepper (Section 2) */
+.stepper-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.step-node {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  min-height: 44px;
+  background: var(--surface-container);
+  border: 0;
+  border-top: 2px solid var(--outline-variant);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.step-node:hover {
+  background: var(--surface-container-high);
+}
+.step-node.is-active {
+  border-top: var(--indicator);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.step-node.is-done {
+  border-top: 2px solid var(--tertiary);
+}
+
+/* SVG Architecture Diagram frame (Section 3) */
+.diagram-frame {
+  background: var(--surface-container);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.diagram-canvas {
+  background: var(--background);
+  border: var(--rule);
+  padding: var(--space-md);
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.diagram-canvas svg {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  display: block;
+}
+
+/* Carbon Table */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.data-table th {
+  background: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule);
+  vertical-align: top;
+}
+.data-table tbody tr:nth-child(even) {
+  background: var(--surface-container);
+}
+.data-table tbody tr.is-highlighted {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.num-cell {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section 4 Execution & Memory Simulator */
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--outline-variant);
+  border: var(--rule);
+  padding: 2px;
+}
+.timeline-slot {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+.slot-j1 { background: var(--data-1); color: var(--on-primary); }
+.slot-j2 { background: var(--data-2); color: var(--on-primary); }
+.slot-j3 { background: var(--data-3); color: var(--on-primary); }
+.slot-idle { background: var(--surface-container-high); color: var(--on-surface); }
+.slot-is-current { outline: 2px solid var(--on-surface); outline-offset: -2px; }
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+}
+
+.ram-stack {
+  border: var(--rule-strong);
+  background: var(--background);
+  display: grid;
+}
+.ram-block {
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+}
+.ram-block:first-child { border-top: 0; }
+.ram-os { background: var(--surface-container-high); font-weight: 600; }
+.ram-active { background: var(--primary-container); color: var(--on-primary-container); }
+
+/* Quiz Section */
+.quiz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.quiz-list {
+  display: grid;
+  gap: var(--space-lg);
+}
+.quiz-card {
+  background: var(--surface-container);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  border-left: 3px solid transparent;
+}
+.quiz-card.is-correct {
+  border-left: var(--state-bar-success);
+}
+.quiz-card.is-wrong {
+  border-left: var(--state-bar-error);
+}
+.quiz-options {
+  display: grid;
+  gap: var(--space-xs);
+}
+.quiz-opt {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover:not([disabled]) {
+  background: var(--surface-container-high);
+}
+.quiz-opt.is-selected-correct {
+  background: var(--tertiary-container);
+  border-color: var(--tertiary);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.quiz-opt.is-selected-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.quiz-opt.is-revealed-answer {
+  border-color: var(--tertiary);
+  background: var(--tertiary-container);
+}
+.opt-key {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.review-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--rule);
+  padding: var(--space-xl) 0 var(--space-2xl);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+/* Scroll reveal */
+.reveal-target {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.reveal-target.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive breakpoint */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .split-grid,
+  .split-grid-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stepper-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spec-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+  .timeline-track {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style id="mc-theme">/* ===== MINECRAFT THEME ===== */
+:root{
+  --background:#5b3f24;--surface-container-low:#c6c6c6;--surface-container:#a9a9a9;--surface-container-high:#8b8b8b;
+  --on-surface:#1e1e1e;--on-surface-variant:#373737;--outline:#373737;--outline-variant:#8b8b8b;
+  --primary:#3c8527;--primary-hover:#4aa02f;--on-primary:#fff;--primary-container:#9fdc7a;--on-primary-container:#10260a;
+  --secondary:#373737;--tertiary:#2d6a1e;--tertiary-container:#b7f0a0;--error:#a82820;--error-container:#f2b5b0;
+  --data-1:#1fb5b0;--data-2:#8a4fd0;--data-3:#3c8527;--data-4:#c0392b;
+  --font-headline:'Press Start 2P',monospace;--font-body:'VT323',monospace;--font-label:'Press Start 2P',monospace;
+  --body-size:1.35rem;--label-size:.58rem;--display-size:clamp(1.3rem,.9rem + 2.2vw,2.3rem);
+  --headline-size:clamp(.95rem,.75rem + 1vw,1.4rem);--subhead-size:.85rem;
+  --rounded:0;--rounded-lg:0;--rounded-full:0;
+}
+*,*::before,*::after{border-radius:0!important;image-rendering:pixelated}
+html,body{background-color:#5b3f24;background-image:linear-gradient(45deg,#4d3520 25%,transparent 25%,transparent 75%,#4d3520 75%),linear-gradient(45deg,#4d3520 25%,transparent 25%,transparent 75%,#4d3520 75%);background-size:64px 64px;background-position:0 0,32px 32px;line-height:1.2;letter-spacing:.02em}
+.headline-display,.headline-section,.subhead{font-weight:400!important;line-height:1.5}
+.headline-display strong,.headline-section strong{font-weight:400;color:#2d6a1e}
+.label{letter-spacing:0;line-height:1.6}
+.key-value{font-weight:400;font-size:1.1rem}
+.prose,.prose-muted{max-width:70ch}
+.page-grid{overflow:visible;gap:2rem}
+.masthead,.section-block{background:#c6c6c6;border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 4px #000,8px 8px 0 4px rgba(0,0,0,.45);padding:1.5rem;margin:4px}
+.section-block{padding-top:1.5rem}
+.section-header,.masthead-top{border-bottom:4px solid #8b8b8b}
+.layer,.quiz-card,.metric-tile{border:3px solid;border-color:#555 #fff #fff #555;box-shadow:0 0 0 2px #000}
+.layer{background:#a9a9a9}
+.course-tag{background:#3c8527;color:#fff;border:2px solid #000;text-shadow:2px 2px #1a3d10;font-family:'Press Start 2P',monospace;font-size:.55rem;height:auto;padding:.4rem .5rem}
+.objectives-grid .metric-tile{background:#7a5230;border:3px solid;border-color:#9a6b3e #3b2813 #3b2813 #9a6b3e;border-top:10px solid #5d9b34;transition:transform .1s}
+.objectives-grid .metric-tile:hover{transform:translateY(-4px);background:#8a5d37}
+.objectives-grid .metric-tile *{color:#fff!important;text-shadow:2px 2px #2a1a0a}
+.btn,.tab-btn,.quiz-opt,.stack-btn{font-family:'Press Start 2P',monospace;font-size:.6rem;border:3px solid;border-color:#fff #373737 #373737 #fff;box-shadow:0 0 0 2px #000;background:#8b8b8b;color:#fff;text-shadow:2px 2px #3f3f3f;cursor:pointer}
+.quiz-opt{font-family:'VT323',monospace;font-size:1.3rem;text-align:left;text-shadow:2px 2px #3f3f3f;background:#7d7d7d}
+.btn:hover,.tab-btn:hover,.quiz-opt:hover:not([disabled]),.stack-btn:hover{background:#6c7bb0;color:#fff}
+.btn-primary,.tab-btn.is-active,.stack-btn.is-active{background:#3c8527;color:#fff}
+.btn-primary:hover{background:#4aa02f}
+.quiz-opt.is-selected-correct,.quiz-opt.is-revealed-answer{background:#3c8527;color:#fff}
+.quiz-opt.is-selected-wrong{background:#a82820;color:#fff}
+.quiz-opt .label,.quiz-opt span{color:inherit!important}
+.callout-strip{border-left-width:8px}
+.data-table th{background:#555;color:#fff}
+.site-footer,.site-footer *{color:#fff;text-shadow:2px 2px #000}
+/* HUD */
+.hud{position:sticky;top:0;z-index:60;background:#1b1b1b;border-bottom:4px solid #000;box-shadow:0 6px 0 #5d9b34;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;color:#fff}
+.hud-hearts{display:flex;gap:2px}
+.hud-xp{display:flex;align-items:center;gap:8px;font:.6rem 'Press Start 2P',monospace;color:#7fff3f;text-shadow:2px 2px #000}
+.hud-xpbar{width:160px;height:12px;background:#111;border:2px solid #555;outline:2px solid #000}
+.hud-xpfill{height:100%;width:0;background:#7fff3f;transition:width .4s steps(8)}
+.hotbar{display:flex;gap:3px;background:#2a2a2a;padding:3px;border:2px solid #000}
+.slot{width:32px;height:32px;display:grid;place-items:center;font-size:18px;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;transition:.2s}
+.slot.locked{filter:grayscale(1);opacity:.35}
+.slot:not(.locked){background:#a9a9a9;box-shadow:0 0 0 2px #ffe14d}
+/* Overlays & toasts */
+.mc-overlay{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.75);text-align:center;color:#fff;text-shadow:3px 3px #000}
+.mc-overlay.show{display:grid}
+.mc-overlay.dirt{background-color:#5b3f24;background-image:linear-gradient(45deg,#4d3520 25%,transparent 25%,transparent 75%,#4d3520 75%),linear-gradient(45deg,#4d3520 25%,transparent 25%,transparent 75%,#4d3520 75%);background-size:64px 64px;background-position:0 0,32px 32px}
+#mc-death{background:rgba(130,10,10,.8)}
+.mc-box{display:grid;gap:1.5rem;justify-items:center;max-width:640px}
+.mc-logo{font:clamp(1.6rem,6vw,3.2rem)/1.3 'Press Start 2P',monospace;color:#c6c6c6;text-shadow:4px 4px #555,6px 6px #000,-2px -2px #000;margin:0;position:relative}
+.mc-sub{font:.7rem/1.8 'Press Start 2P',monospace}
+.mc-splash{position:absolute;right:-30px;bottom:-26px;transform:rotate(-18deg);color:#ff0;font:.65rem 'Press Start 2P',monospace;text-shadow:2px 2px #3f3f00;animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:rotate(-18deg) scale(1.12)}}
+.mc-overlay .btn{width:min(340px,90vw);padding:1rem;font-size:.75rem}
+.toasts{position:fixed;top:84px;right:10px;z-index:80;display:grid;gap:8px}
+.toast{display:flex;gap:10px;align-items:center;background:#2b2b2b;border:3px solid #000;outline:3px solid #8b8b8b;padding:8px 12px;color:#fff;font:.55rem/1.7 'Press Start 2P',monospace;animation:tin .3s steps(6),tout .4s steps(6) 3.8s forwards}
+.toast b{display:block;color:#ffff55;font-weight:400}.toast .ic{font-size:26px}
+@keyframes tin{from{transform:translateX(120%)}}@keyframes tout{to{transform:translateX(120%);opacity:0}}
+.xp-pop{position:fixed;left:50%;bottom:20%;z-index:90;color:#7fff3f;font:.9rem 'Press Start 2P',monospace;text-shadow:2px 2px #000;pointer-events:none;animation:rise 1.2s ease-out forwards}
+@keyframes rise{to{transform:translateY(-90px);opacity:0}}
+body.hurt{animation:shake .4s}body.hurt::after{content:'';position:fixed;inset:0;background:rgba(200,0,0,.3);pointer-events:none;z-index:90}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+.mute-btn{cursor:pointer;font-size:18px;padding:0}
+</style>
+</head>
+<body>
+<div class="hud" id="hud"><div class="hud-hearts" id="hud-hearts"></div><div class="hud-xp"><span id="hud-lvl">LVL 0</span><div class="hud-xpbar"><div class="hud-xpfill" id="hud-xpfill"></div></div></div><div class="hotbar" id="hud-bar"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="mc-overlay dirt show" id="mc-splash"><div class="mc-box"><h1 class="mc-logo">OS<br>CRAFT<span class="mc-splash" id="mc-splash-txt">Kernel panic!</span></h1><p class="mc-sub">CIT0623 &middot; Chapter 1<br>Introduction to Operating Systems</p><p class="mc-sub" style="color:#ccc">Complete 4 quests. Survive the 10-question quiz.<br>Every wrong answer costs you 2 hearts!</p><button class="btn btn-primary" id="mc-play">Play Game</button></div></div>
+<div class="mc-overlay" id="mc-death"><div class="mc-box"><h1 class="mc-logo" style="color:#fff">You Died!</h1><p class="mc-sub" id="mc-death-txt"></p><button class="btn btn-primary" id="mc-respawn">Respawn</button></div></div>
+<div class="mc-overlay" id="mc-win"><div class="mc-box"><h1 class="mc-logo" style="font-size:1.6rem;color:#ff5">Advancement Made!</h1><p class="mc-sub" id="mc-win-txt"></p><button class="btn btn-primary" id="mc-cont">Continue</button></div></div>
+
+
+<main class="page-grid">
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+        <span class="course-tag">CIT0623 &middot; Chapter 1</span>
+        <span class="label" style="display:inline;">Operating Systems Fundamentals</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:var(--space-lg); flex-wrap:wrap;">
+        <span class="label" id="progress-sections-label">Sections Reviewed: 0 / 4</span>
+        <span class="label" id="progress-quiz-label">Quiz Mastery: 0 / 10</span>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div style="display:grid; gap:var(--space-md);">
+        <h1 class="headline-display">Introduction to <strong>Operating Systems</strong></h1>
+        <p class="prose">
+          An operating system performs no useful function on its own; like a government, it creates the structured environment within which hardware resources are allocated fairly and user programs do useful work. Explore the four foundational pillars of Chapter 1 below, then test your recall on the 10-question mastery quiz.
+        </p>
+      </div>
+      <div class="layer" style="display:grid; gap:var(--space-sm);">
+        <span class="label">Chapter Learning Objectives</span>
+        <ul style="margin:0; padding-left:var(--space-md); display:grid; gap:var(--space-xs); font-size:0.9375rem;">
+          <li>Describe the basic organization of computer systems</li>
+          <li>Tour the major components and structures of operating systems</li>
+          <li>Compare single-processor, multiprocessor, multicore, and clustered architectures</li>
+          <li>Contrast multiprogramming, batch processing, time-sharing, and virtual memory</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav aria-label="Chapter sections" class="objectives-grid">
+      <a href="#sec-1" class="metric-tile key-tile">
+        <span class="label">01 &middot; Definitions</span>
+        <span class="subhead">Kernel, Goals &amp; Views</span>
+        <span class="prose-muted" style="font-size:0.875rem;">4-component stack, user vs. system view, middleware</span>
+      </a>
+      <a href="#sec-2" class="metric-tile">
+        <span class="label">02 &middot; Organization</span>
+        <span class="subhead">Bootstrap &amp; Interrupts</span>
+        <span class="prose-muted" style="font-size:0.875rem;">ROM/EPROM firmware, UNIX init, system daemons</span>
+      </a>
+      <a href="#sec-3" class="metric-tile">
+        <span class="label">03 &middot; Architecture</span>
+        <span class="subhead">SMP, AMP &amp; Clusters</span>
+        <span class="prose-muted" style="font-size:0.875rem;">Multiprocessors, multicore efficiency, SAN &amp; DLM</span>
+      </a>
+      <a href="#sec-4" class="metric-tile">
+        <span class="label">04 &middot; OS Structure</span>
+        <span class="subhead">Multiprogramming &amp; VM</span>
+        <span class="prose-muted" style="font-size:0.875rem;">Batch vs. timesharing, CPU scheduling, swapping</span>
+      </a>
+      <a href="#sec-quiz" class="metric-tile">
+        <span class="label">05 &middot; Assessment</span>
+        <span class="subhead">10-Question Review</span>
+        <span class="prose-muted" style="font-size:0.875rem;">Interactive check with slide-grounded rationales</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- SECTION 1: CORE OS DEFINITIONS -->
+  <section id="sec-1" class="section-block reveal-target">
+    <div class="section-header">
+      <div class="section-header-text">
+        <span class="label">Section 1.1 &middot; Core Definitions &amp; Viewpoints</span>
+        <h2 class="headline-section">The OS sits between <strong>users and bare hardware</strong> as allocator and controller</h2>
+      </div>
+      <div class="review-toggle">
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-review-sec-1" onclick="toggleSectionReview('sec-1')">
+          Mark Section Reviewed
+        </button>
+      </div>
+    </div>
+
+    <div class="split-grid-wide">
+      <div style="display:grid; gap:var(--space-md);">
+        <div class="layer" style="display:grid; gap:var(--space-sm);">
+          <span class="label">Three Fundamental OS Goals</span>
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="label">Goal 01</span>
+              <span>Execute user programs and make solving user problems easier.</span>
+            </div>
+            <div class="spec-row">
+              <span class="label">Goal 02</span>
+              <span>Make the computer system convenient to use.</span>
+            </div>
+            <div class="spec-row">
+              <span class="label">Goal 03</span>
+              <span>Use the computer hardware in an efficient manner.</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="label" style="margin-bottom:var(--space-sm);">Interactive 4-Component Computer System Stack</span>
+          <div class="stack-list" role="tablist" aria-label="Computer system layers">
+            <button type="button" class="stack-btn" data-layer="users" onclick="selectLayer('users')">
+              <span class="stack-idx">L4</span>
+              <strong>Users</strong>
+              <span class="label">People &amp; Machines</span>
+            </button>
+            <button type="button" class="stack-btn" data-layer="apps" onclick="selectLayer('apps')">
+              <span class="stack-idx">L3</span>
+              <strong>Application Programs</strong>
+              <span class="label">Problem Solvers</span>
+            </button>
+            <button type="button" class="stack-btn is-active" data-layer="kernel" onclick="selectLayer('kernel')">
+              <span class="stack-idx">L2</span>
+              <strong>Operating System (Kernel &amp; System Programs)</strong>
+              <span class="label">Intermediary</span>
+            </button>
+            <button type="button" class="stack-btn" data-layer="hardware" onclick="selectLayer('hardware')">
+              <span class="stack-idx">L1</span>
+              <strong>Hardware</strong>
+              <span class="label">CPU, Memory, I/O</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer card-wrapper" style="display:grid; gap:var(--space-md);">
+        <div id="layer-detail-panel" class="card-inner">
+          <!-- Populated by JS -->
+        </div>
+        <div class="callout-strip">
+          <span class="label">Kernel vs. System Programs vs. Middleware</span>
+          <p class="prose" style="font-size:0.9375rem;">
+            The common definition of an operating system is <strong>the one program running at all times on the computer</strong>—usually called the <strong>kernel</strong>. Alongside it sit <strong>system programs</strong> (associated with the OS but not part of the kernel) and <strong>application programs</strong> (unrelated to system operation). Modern mobile OSes such as Apple's iOS and Google's Android also bundle <strong>middleware</strong>—software frameworks providing database, multimedia, and graphics services to app developers.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User View vs System View -->
+    <div style="display:grid; gap:var(--space-md);">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <div>
+          <span class="label">Two Perspectives on OS Design</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">User View vs. System View across computing environments</h3>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="User viewpoint environments">
+          <button type="button" class="tab-btn is-active" data-uview="single" onclick="selectUserView('single')">Single-User PC</button>
+          <button type="button" class="tab-btn" data-uview="multi" onclick="selectUserView('multi')">Multi-User Mainframe</button>
+          <button type="button" class="tab-btn" data-uview="handheld" onclick="selectUserView('handheld')">Handheld Mobile</button>
+          <button type="button" class="tab-btn" data-uview="embedded" onclick="selectUserView('embedded')">Embedded Systems</button>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="layer" id="user-view-panel">
+          <!-- Populated by JS -->
+        </div>
+        <div class="layer" style="display:grid; gap:var(--space-md);">
+          <span class="label">1.1.2 System View (Dual Responsibility)</span>
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="label">Resource Allocator</span>
+              <span>Manages all hardware and software resources; decides between conflicting requests to ensure <strong>efficient and fair</strong> resource use.</span>
+            </div>
+            <div class="spec-row">
+              <span class="label">Control Program</span>
+              <span>Controls the execution of user programs to <strong>prevent errors and improper use</strong> of the computer.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: COMPUTER-SYSTEM ORGANIZATION & OPERATIONS -->
+  <section id="sec-2" class="section-block reveal-target">
+    <div class="section-header">
+      <div class="section-header-text">
+        <span class="label">Section 1.2 &middot; Computer-System Organization &amp; Operations</span>
+        <h2 class="headline-section">From firmware <strong>bootstrap</strong> to kernel, daemons, and <strong>interrupts</strong></h2>
+      </div>
+      <div class="review-toggle">
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-review-sec-2" onclick="toggleSectionReview('sec-2')">
+          Mark Section Reviewed
+        </button>
+      </div>
+    </div>
+
+    <div style="display:grid; gap:var(--space-md);">
+      <div class="stepper-rail" role="tablist" aria-label="Boot sequence steps">
+        <button type="button" class="step-node is-active" data-boot="0" onclick="selectBootStep(0)">
+          <span class="label">Step 01</span>
+          <strong>Power-Up &amp; Bootstrap</strong>
+        </button>
+        <button type="button" class="step-node" data-boot="1" onclick="selectBootStep(1)">
+          <span class="label">Step 02</span>
+          <strong>System Init &amp; Kernel Load</strong>
+        </button>
+        <button type="button" class="step-node" data-boot="2" onclick="selectBootStep(2)">
+          <span class="label">Step 03</span>
+          <strong>init &amp; System Daemons</strong>
+        </button>
+        <button type="button" class="step-node" data-boot="3" onclick="selectBootStep(3)">
+          <span class="label">Step 04</span>
+          <strong>Event Wait &amp; Interrupts</strong>
+        </button>
+      </div>
+
+      <div class="split-grid">
+        <div class="layer" id="boot-detail-panel" style="display:grid; gap:var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="layer" style="display:grid; gap:var(--space-md); align-content:start;">
+          <span class="label">Boot &amp; Execution Controls</span>
+          <p class="prose-muted" style="font-size:0.9375rem;">
+            Step through the startup sequence from cold power-on to steady-state event handling, or inspect where key startup components reside.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-boot-prev" onclick="stepBoot(-1)">Previous Step</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-boot-next" onclick="stepBoot(1)">Next Step</button>
+          </div>
+          <div class="spec-list" style="margin-top:var(--space-xs);">
+            <div class="spec-row">
+              <span class="label">Firmware Storage</span>
+              <span>ROM or EPROM (non-volatile, runs before disk OS exists)</span>
+            </div>
+            <div class="spec-row">
+              <span class="label">First UNIX Process</span>
+              <span><code>init</code> — starts background system daemons</span>
+            </div>
+            <div class="spec-row">
+              <span class="label">Event Signal</span>
+              <span><strong>Interrupt</strong> — signals the kernel when an event occurs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMPUTER-SYSTEM ARCHITECTURE -->
+  <section id="sec-3" class="section-block reveal-target">
+    <div class="section-header">
+      <div class="section-header-text">
+        <span class="label">Section 1.3 &middot; Computer-System Architecture</span>
+        <h2 class="headline-section">Scaling beyond a single CPU via <strong>multiprocessing, multicore, and clusters</strong></h2>
+      </div>
+      <div class="review-toggle">
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-review-sec-3" onclick="toggleSectionReview('sec-3')">
+          Mark Section Reviewed
+        </button>
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="Computer system architectures">
+      <button type="button" class="tab-btn" data-arch="single" onclick="selectArch('single')">Single Processor</button>
+      <button type="button" class="tab-btn" data-arch="amp" onclick="selectArch('amp')">Asymmetric (AMP)</button>
+      <button type="button" class="tab-btn is-active" data-arch="smp" onclick="selectArch('smp')">Symmetric (SMP)</button>
+      <button type="button" class="tab-btn" data-arch="multicore" onclick="selectArch('multicore')">Multicore</button>
+      <button type="button" class="tab-btn" data-arch="clustered" onclick="selectArch('clustered')">Clustered (SAN)</button>
+    </div>
+
+    <div class="split-grid-wide">
+      <div class="diagram-frame">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <span class="label" id="arch-diagram-label">Architecture Blueprint</span>
+          <span class="course-tag" id="arch-badge">Tightly Coupled</span>
+        </div>
+        <div class="diagram-canvas" id="arch-svg-host">
+          <!-- Crisp SVG blueprint rendered by JS -->
+        </div>
+      </div>
+
+      <div style="display:grid; gap:var(--space-md);">
+        <div class="layer" id="arch-detail-panel" style="display:grid; gap:var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+        <div class="callout-strip">
+          <span class="label">Multiprocessor Advantages &amp; Key Distinction</span>
+          <p class="prose" style="font-size:0.9375rem;">
+            Multiprocessor systems (parallel or tightly-coupled systems) deliver three main gains: <strong>increased throughput</strong>, <strong>economy of scale</strong> (sharing peripherals, storage, and power), and <strong>increased reliability</strong> through <em>graceful degradation / fault-tolerance</em>. Remember: <strong>while all multicore systems are multiprocessor systems, not all multiprocessor systems are multicore</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Architecture</th>
+            <th>Coordination Model</th>
+            <th>Primary Benefit</th>
+            <th>Key Mechanism / Trait</th>
+          </tr>
+        </thead>
+        <tbody id="arch-table-body">
+          <tr data-arch-row="single">
+            <td><strong>Single Processor</strong></td>
+            <td>One general-purpose CPU</td>
+            <td>Simplicity; low coordination overhead</td>
+            <td>Often paired with special-purpose processors</td>
+          </tr>
+          <tr data-arch-row="amp">
+            <td><strong>Asymmetric Multiprocessing</strong></td>
+            <td>Boss-worker (assigned specific tasks)</td>
+            <td>Simpler OS scheduling per role</td>
+            <td>One main processor directs worker CPUs</td>
+          </tr>
+          <tr data-arch-row="smp" class="is-highlighted">
+            <td><strong>Symmetric Multiprocessing</strong></td>
+            <td>Peer processors (each performs all tasks)</td>
+            <td>Dynamic load balance &amp; throughput</td>
+            <td>All CPUs share common physical memory</td>
+          </tr>
+          <tr data-arch-row="multicore">
+            <td><strong>Multicore System</strong></td>
+            <td>Multiple cores on a single chip</td>
+            <td>Faster on-chip communication &amp; lower power</td>
+            <td>Ideal for laptops and mobile devices</td>
+          </tr>
+          <tr data-arch-row="clustered">
+            <td><strong>Clustered System</strong></td>
+            <td>Multiple independent systems linked</td>
+            <td>High availability &amp; HPC parallelization</td>
+            <td>Shared storage via SAN; hot-standby or DLM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: OPERATING-SYSTEM STRUCTURE -->
+  <section id="sec-4" class="section-block reveal-target">
+    <div class="section-header">
+      <div class="section-header-text">
+        <span class="label">Section 1.4 &middot; Operating-System Structure &amp; Execution</span>
+        <h2 class="headline-section">Keeping the CPU busy with <strong>multiprogramming, time-sharing, and virtual memory</strong></h2>
+      </div>
+      <div class="review-toggle">
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-review-sec-4" onclick="toggleSectionReview('sec-4')">
+          Mark Section Reviewed
+        </button>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div class="layer" style="display:grid; gap:var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="label">Interactive CPU Execution Timeline (12 Time Quanta)</span>
+          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="stepExecution()">Advance Cycle</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-exec-play" onclick="toggleExecPlay()">Auto-Step</button>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Execution models">
+          <button type="button" class="tab-btn" data-exec="sequential" onclick="selectExecMode('sequential')">Single-Job (No Multiprogramming)</button>
+          <button type="button" class="tab-btn" data-exec="batch" onclick="selectExecMode('batch')">Batch Multiprogramming</button>
+          <button type="button" class="tab-btn is-active" data-exec="timesharing" onclick="selectExecMode('timesharing')">Timesharing / Multitasking</button>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--data-1);"></span> Job / Process 1</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--data-2);"></span> Job / Process 2</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--data-3);"></span> Job / Process 3</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--surface-container-high); border:1px solid var(--outline);"></span> CPU Idle (I/O Wait)</span>
+        </div>
+
+        <div class="timeline-track" id="exec-timeline" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="exec-caption" class="callout-strip">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="layer" style="display:grid; gap:var(--space-md);">
+        <span class="label">Memory Layout &amp; Process Mechanics</span>
+        <div class="ram-stack" aria-label="Memory layout for multiprogrammed system">
+          <div class="ram-block ram-os">
+            <span>Operating System (Kernel)</span>
+            <span>0x0000</span>
+          </div>
+          <div class="ram-block" id="ram-job-1">
+            <span>Job / Process 1</span>
+            <span>In Memory</span>
+          </div>
+          <div class="ram-block" id="ram-job-2">
+            <span>Job / Process 2</span>
+            <span>In Memory</span>
+          </div>
+          <div class="ram-block" id="ram-job-3">
+            <span>Job / Process 3</span>
+            <span>In Memory</span>
+          </div>
+          <div class="ram-block" style="color:var(--on-surface-variant);">
+            <span>Job 4 (Overflow)</span>
+            <span>Swapping / Virtual Memory</span>
+          </div>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="label">Process</span>
+            <span>A program executing in memory (each user in timesharing has at least one).</span>
+          </div>
+          <div class="spec-row">
+            <span class="label">CPU Scheduling</span>
+            <span>Selects which ready process runs when several processes are ready simultaneously.</span>
+          </div>
+          <div class="spec-row">
+            <span class="label">Swapping</span>
+            <span>Moves processes in and out of physical memory if they do not all fit.</span>
+          </div>
+          <div class="spec-row">
+            <span class="label">Virtual Memory</span>
+            <span>Allows execution of processes that are <strong>not completely in memory</strong>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 10-QUESTION MASTERY QUIZ -->
+  <section id="sec-quiz" class="section-block reveal-target">
+    <div class="section-header">
+      <div class="section-header-text">
+        <span class="label">Section 05 &middot; Chapter 1 Mastery Practice</span>
+        <h2 class="headline-section">10-Question <strong>Review Quiz</strong></h2>
+      </div>
+      <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+        <span class="key-value" id="quiz-score-big">0/10</span>
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-reset-quiz" onclick="handleResetQuiz(this)">Reset Quiz</button>
+      </div>
+    </div>
+
+    <div class="quiz-controls">
+      <div class="tab-bar" role="tablist" aria-label="Filter quiz questions by topic">
+        <button type="button" class="tab-btn is-active" data-qfilter="all" onclick="setQuizFilter('all')">All 10 Questions</button>
+        <button type="button" class="tab-btn" data-qfilter="basics" onclick="setQuizFilter('basics')">OS Basics</button>
+        <button type="button" class="tab-btn" data-qfilter="org" onclick="setQuizFilter('org')">Organization</button>
+        <button type="button" class="tab-btn" data-qfilter="arch" onclick="setQuizFilter('arch')">Architecture</button>
+        <button type="button" class="tab-btn" data-qfilter="struct" onclick="setQuizFilter('struct')">OS Structure</button>
+      </div>
+      <span class="label" id="quiz-status-summary">Select an option on any question for immediate feedback</span>
+    </div>
+
+    <div class="quiz-list" id="quiz-container">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>Source: CIT0623 — Chapter 1: Introduction (Operating System Concepts lecture slides).</span>
+    <span class="label" style="display:inline;">Interactive Study Hub &middot; Progress auto-saved</span>
+  </footer>
+</main>
+
+<api-shim></api-shim>
+<script>
+// ---------------------------------------------------------
+// Grounded Chapter 1 Data (Backtick template literals only)
+// ---------------------------------------------------------
+const LAYER_DATA = {
+  users: {
+    tag: `Layer 04`,
+    title: `Users (People, Machines, Other Computers)`,
+    summary: `Users sit at the top of the computer-system hierarchy, interacting with applications to solve problems or automate tasks.`,
+    points: [
+      { key: `Examples`, val: `Human operators, automated industrial machines, connected computers.` },
+      { key: `Interaction`, val: `Issues tasks through application interfaces (word processors, browsers, or embedded controls).` },
+      { key: `Expectation`, val: `Ease of use and responsiveness on PCs/phones, or silent reliability in embedded devices.` }
+    ]
+  },
+  apps: {
+    tag: `Layer 03`,
+    title: `Application Programs`,
+    summary: `Define the ways in which system resources are used to solve the computing problems of the users.`,
+    points: [
+      { key: `Examples`, val: `Word processors, compilers, web browsers, database systems, video games.` },
+      { key: `Distinction`, val: `Include all programs not associated with the internal operation of the system.` },
+      { key: `Dependency`, val: `Require common I/O and resource operations provided by the operating system.` }
+    ]
+  },
+  kernel: {
+    tag: `Layer 02`,
+    title: `Operating System (Kernel & System Programs)`,
+    summary: `Controls and coordinates the use of hardware among various applications and users. The core program running at all times is the kernel.`,
+    points: [
+      { key: `Kernel`, val: `The one program running at all times on the computer; acts as the core bridge between hardware and software.` },
+      { key: `System Programs`, val: `Associated with the operating system, but not necessarily part of the kernel.` },
+      { key: `Mobile Middleware`, val: `Frameworks bundled in iOS and Android supporting databases, multimedia, and graphics.` }
+    ]
+  },
+  hardware: {
+    tag: `Layer 01`,
+    title: `Computer Hardware`,
+    summary: `Provides the basic physical computing resources that the operating system allocates and protects.`,
+    points: [
+      { key: `Core Units`, val: `CPU (central processing unit), memory (RAM), and I/O devices.` },
+      { key: `Limitation`, val: `Bare hardware alone is not easy to use directly, necessitating an OS intermediary.` },
+      { key: `Management`, val: `Governed by the OS acting as both resource allocator and control program.` }
+    ]
+  }
+};
+
+const USER_VIEW_DATA = {
+  single: {
+    label: `Single-User Computers (PCs & Workstations)`,
+    goal: `Maximize the work (or play) the single user is performing.`,
+    detail: `Designed for one user to monopolize hardware resources. The operating system prioritizes ease of use and good performance over strict resource sharing.`
+  },
+  multi: {
+    label: `Multi-User Computers (Mainframes & Servers)`,
+    goal: `Maximize resource utilization and enforce fair sharing.`,
+    detail: `Multiple users share resources and exchange information. The OS ensures CPU time, memory, and I/O are used efficiently—via time-sharing and batch processing—so no user takes more than their fair share.`
+  },
+  handheld: {
+    label: `Handheld Computers (Smartphones, Phablets, Tablets)`,
+    goal: `Optimize for touch usability and battery life.`,
+    detail: `Resource-poor compared to desktops and feature touch-screen interfaces. Mobile OSes (iOS, Android) balance responsiveness with strict power conservation and developer middleware.`
+  },
+  embedded: {
+    label: `Embedded Computers (Home Devices & Automobiles)`,
+    goal: `Run reliably primarily without user intervention.`,
+    detail: `May use minimal interfaces like numeric keypads or indicator lights to show status. Examples from the course include Android Auto, Apple CarPlay, and Huawei HarmonyOS.`
+  }
+};
+
+const BOOT_STEPS = [
+  {
+    step: `Step 01 · Power-Up`,
+    title: `Bootstrap Program Executes from Firmware`,
+    body: `At power-up or reboot, the CPU loads the bootstrap program. Because disk drivers and the OS are not yet running, this program is typically stored in non-volatile ROM or EPROM, generally known as firmware.`,
+    outcome: `Hardware self-checks begin under firmware control.`
+  },
+  {
+    step: `Step 02 · Initialization`,
+    title: `System Setup & Kernel Loading`,
+    body: `The bootstrap program initializes all aspects of the computer system—from CPU registers to device controllers and memory contents—then locates and loads the operating system kernel into memory and starts its execution.`,
+    outcome: `The kernel becomes the active program running at all times.`
+  },
+  {
+    step: `Step 03 · Daemons`,
+    title: `System Processes & UNIX init`,
+    body: `Once the kernel is executing, services outside the kernel are started by system programs loaded at boot time. These become system processes, or system daemons, that run continuously. On UNIX, the first system process is init, which launches many other daemons.`,
+    outcome: `System is fully booted with background services active.`
+  },
+  {
+    step: `Step 04 · Event Loop`,
+    title: `Waiting for Interrupts`,
+    body: `With boot complete, the operating system waits for an event to occur. Hardware devices or running programs signal events to the kernel using an interrupt, triggering the OS to service the request and resume execution.`,
+    outcome: `Interrupt-driven operation sustains interactive and I/O work.`
+  }
+];
+
+const ARCH_DATA = {
+  single: {
+    label: `Single-Processor System`,
+    badge: `1 General-Purpose CPU`,
+    desc: `Contains one general-purpose processor capable of executing a general-purpose instruction set, including instructions from user processes. Most systems also include special-purpose processors (such as disk, keyboard, or graphics controllers).`,
+    metrics: [
+      { k: `General CPUs`, v: `1` },
+      { k: `Fault Tolerance`, v: `Single point of failure` },
+      { k: `Memory Model`, v: `Direct single-CPU access` }
+    ]
+  },
+  amp: {
+    label: `Asymmetric Multiprocessing (AMP)`,
+    badge: `Boss-Worker Assignment`,
+    desc: `Each processor is assigned a specific task. A boss processor controls the system while worker processors either look to the boss for instructions or have predefined tasks.`,
+    metrics: [
+      { k: `Task Assignment`, v: `Dedicated / Fixed per CPU` },
+      { k: `Relationship`, v: `Boss-worker hierarchy` },
+      { k: `Coupling`, v: `Tightly coupled (shared memory)` }
+    ]
+  },
+  smp: {
+    label: `Symmetric Multiprocessing (SMP)`,
+    badge: `Peer Processors`,
+    desc: `The most common multiprocessor model: each processor performs all tasks within the operating system. All processors are peers sharing physical memory and I/O over a common system bus.`,
+    metrics: [
+      { k: `Task Assignment`, v: `All CPUs run OS & user tasks` },
+      { k: `Relationship`, v: `Peer-to-peer (no boss CPU)` },
+      { k: `Key Gain`, v: `Throughput, economy of scale, graceful degradation` }
+    ]
+  },
+  multicore: {
+    label: `Multicore Systems`,
+    badge: `Multiple Cores on 1 Chip`,
+    desc: `Places multiple computing cores on a single integrated chip. On-chip communication is faster than between-chip communication, and one multicore chip uses significantly less power than multiple single-core chips—vital for laptops and mobile devices.`,
+    metrics: [
+      { k: `Physical Layout`, v: `N cores on 1 silicon die` },
+      { k: `Power & Speed`, v: `Lower power, faster on-chip bus` },
+      { k: `Taxonomy Rule`, v: `Multicore is multiprocessor; reverse is not always true` }
+    ]
+  },
+  clustered: {
+    label: `Clustered Systems`,
+    badge: `High Availability & SAN`,
+    desc: `Gathers multiple independent systems working together, usually sharing storage via a storage-area network (SAN). Provides high-availability service that survives node failures via asymmetric (hot-standby) or symmetric (all-active) clustering, and may use a distributed lock manager (DLM) to prevent conflicts.`,
+    metrics: [
+      { k: `Storage`, v: `Shared via Storage-Area Network (SAN)` },
+      { k: `Modes`, v: `Asymmetric (hot-standby) & Symmetric (all nodes active)` },
+      { k: `HPC & Safety`, v: `Parallelized apps + Distributed Lock Manager (DLM)` }
+    ]
+  }
+};
+
+const EXEC_DATA = {
+  sequential: {
+    slots: [
+      { t: `J1`, cls: `slot-j1` }, { t: `J1`, cls: `slot-j1` },
+      { t: `I/O`, cls: `slot-idle` }, { t: `I/O`, cls: `slot-idle` }, { t: `I/O`, cls: `slot-idle` },
+      { t: `J1`, cls: `slot-j1` }, { t: `J2`, cls: `slot-j2` },
+      { t: `I/O`, cls: `slot-idle` }, { t: `I/O`, cls: `slot-idle` },
+      { t: `J2`, cls: `slot-j2` }, { t: `J3`, cls: `slot-j3` }, { t: `J3`, cls: `slot-j3` }
+    ],
+    captionTitle: `Single-Job Sequential Execution`,
+    captionText: `A single user cannot always keep the CPU and I/O devices busy. Whenever Job 1 waits for I/O, the CPU sits completely idle (5 of 12 quanta wasted).`
+  },
+  batch: {
+    slots: [
+      { t: `J1`, cls: `slot-j1` }, { t: `J1`, cls: `slot-j1` },
+      { t: `J2`, cls: `slot-j2` }, { t: `J2`, cls: `slot-j2` },
+      { t: `J3`, cls: `slot-j3` }, { t: `J3`, cls: `slot-j3` },
+      { t: `J1`, cls: `slot-j1` }, { t: `J2`, cls: `slot-j2` },
+      { t: `J3`, cls: `slot-j3` }, { t: `J1`, cls: `slot-j1` },
+      { t: `J2`, cls: `slot-j2` }, { t: `J3`, cls: `slot-j3` }
+    ],
+    captionTitle: `Batch Multiprogramming (Zero CPU Idle)`,
+    captionText: `Multiprogramming keeps a subset of total jobs in memory. When Job 1 waits for I/O, job scheduling immediately switches the CPU to Job 2 so the CPU always has a job to execute.`
+  },
+  timesharing: {
+    slots: [
+      { t: `P1`, cls: `slot-j1` }, { t: `P2`, cls: `slot-j2` }, { t: `P3`, cls: `slot-j3` },
+      { t: `P1`, cls: `slot-j1` }, { t: `P2`, cls: `slot-j2` }, { t: `P3`, cls: `slot-j3` },
+      { t: `P1`, cls: `slot-j1` }, { t: `P2`, cls: `slot-j2` }, { t: `P3`, cls: `slot-j3` },
+      { t: `P1`, cls: `slot-j1` }, { t: `P2`, cls: `slot-j2` }, { t: `P3`, cls: `slot-j3` }
+    ],
+    captionTitle: `Timesharing / Multitasking (< 1s Response Time)`,
+    captionText: `A logical extension of batch systems: CPU scheduling switches processes so frequently that each user can interact with each running program in real time with response time under 1 second.`
+  }
+};
+
+const QUIZ_QUESTIONS = [
+  {
+    id: 0,
+    topic: `basics`,
+    topicLabel: `OS Basics`,
+    prompt: `Which statement accurately defines the kernel of an operating system?`,
+    options: [
+      `All user-facing software such as web browsers, compilers, and word processors`,
+      `The one program running at all times on the computer, bridging hardware and software`,
+      `Only the firmware stored in ROM that checks hardware at power-on`,
+      `Any utility program that can be deleted without affecting hardware coordination`
+    ],
+    correct: 1,
+    rationale: `In Section 1.1.3, the common definition of an operating system is the one program running at all times on the computer—the kernel—distinct from system programs and application programs.`
+  },
+  {
+    id: 1,
+    topic: `basics`,
+    topicLabel: `OS Basics`,
+    prompt: `From the system viewpoint (Section 1.1.2), what are the two primary roles of an operating system?`,
+    options: [
+      `Graphics renderer and battery optimizer`,
+      `Compiler and database manager`,
+      `Resource allocator and control program`,
+      `Touch interface manager and firmware updater`
+    ],
+    correct: 2,
+    rationale: `From the system view, the OS is a resource allocator (managing resources and resolving conflicting requests fairly) and a control program (controlling program execution to prevent errors and improper use).`
+  },
+  {
+    id: 2,
+    topic: `basics`,
+    topicLabel: `OS Basics`,
+    prompt: `In addition to a core kernel, what do modern mobile operating systems like Apple's iOS and Google's Android include to support databases, multimedia, and graphics?`,
+    options: [
+      `Distributed lock managers`,
+      `Middleware frameworks`,
+      `Batch job schedulers`,
+      `EPROM bootloaders`
+    ],
+    correct: 1,
+    rationale: `Mobile operating systems include a core kernel along with middleware—software frameworks that provide additional services such as databases, multimedia, and graphics to application developers.`
+  },
+  {
+    id: 3,
+    topic: `org`,
+    topicLabel: `Organization`,
+    prompt: `Where is the bootstrap program typically stored, and what happens right after it initializes the system?`,
+    options: [
+      `Stored on a SAN drive; it launches user web browsers directly`,
+      `Stored in volatile RAM; it waits for a mouse click before booting`,
+      `Stored in ROM or EPROM (firmware); it loads the OS kernel and starts execution`,
+      `Stored inside application programs; it allocates virtual memory pages`
+    ],
+    correct: 2,
+    rationale: `Section 1.2 states that the bootstrap program is stored in ROM or EPROM (firmware), initializes all aspects of the system at power-up or reboot, and loads and starts the OS kernel.`
+  },
+  {
+    id: 4,
+    topic: `org`,
+    topicLabel: `Organization`,
+    prompt: `On UNIX systems, what is the first system process loaded at boot time that starts other daemons, and how are events signaled once the system is booted?`,
+    options: [
+      `Process: kernel32; Event signal: polling loop`,
+      `Process: init; Event signal: interrupt`,
+      `Process: scheduler; Event signal: swapping`,
+      `Process: SAN; Event signal: firmware reset`
+    ],
+    correct: 1,
+    rationale: `Section 1.2.1 explains that on UNIX the first system process is init, which starts many other system daemons. Once booted, the system waits for an event, usually signaled by an interrupt.`
+  },
+  {
+    id: 5,
+    topic: `arch`,
+    topicLabel: `Architecture`,
+    prompt: `Which set lists the three key advantages of multiprocessor (parallel, tightly-coupled) systems?`,
+    options: [
+      `Lower battery drain only, single-core simplicity, and no memory sharing`,
+      `Increased throughput, economy of scale, and increased reliability (graceful degradation)`,
+      `Elimination of the kernel, removal of interrupts, and zero firmware`,
+      `Dedicated numeric keypads, batch-only queues, and no CPU scheduling`
+    ],
+    correct: 1,
+    rationale: `Section 1.3 identifies three advantages of multiprocessor systems: increased throughput, economy of scale, and increased reliability via graceful degradation / fault-tolerance.`
+  },
+  {
+    id: 6,
+    topic: `arch`,
+    topicLabel: `Architecture`,
+    prompt: `How does Symmetric Multiprocessing (SMP) differ from Asymmetric Multiprocessing (AMP)?`,
+    options: [
+      `In SMP each processor performs all OS tasks, whereas in AMP each processor is assigned a specific task`,
+      `In SMP only one processor can run code, whereas in AMP all processors share no memory`,
+      `AMP is used exclusively in multicore phones, whereas SMP only runs on SAN clusters`,
+      `SMP requires hot-standby failover, whereas AMP eliminates the operating system`
+    ],
+    correct: 0,
+    rationale: `In Asymmetric Multiprocessing, each processor is assigned a specific task (boss-worker). In Symmetric Multiprocessing, every processor is a peer and performs all tasks.`
+  },
+  {
+    id: 7,
+    topic: `arch`,
+    topicLabel: `Architecture`,
+    prompt: `Which statement is accurate regarding multicore systems and clustered systems?`,
+    options: [
+      `All multiprocessor systems are multicore, and clustered systems cannot share storage`,
+      `Multicore chips consume more power than separate single-core chips and communicate slower`,
+      `While multicore systems are multiprocessor systems, not all multiprocessor systems are multicore; clustered systems share storage via a SAN`,
+      `Asymmetric clustering runs applications on every node simultaneously without standby`
+    ],
+    correct: 2,
+    rationale: `Section 1.3.2 notes that multicore chips save power and speed up on-chip communication, and while multicore systems are multiprocessor systems, not all multiprocessor systems are multicore. Section 1.3.3 states clustered systems share storage via a SAN.`
+  },
+  {
+    id: 8,
+    topic: `struct`,
+    topicLabel: `OS Structure`,
+    prompt: `What distinguishes a timesharing (multitasking) system from a batch multiprogramming system?`,
+    options: [
+      `Batch systems keep jobs in RAM, whereas timesharing forbids keeping programs in memory`,
+      `Timesharing switches the CPU among jobs so frequently (response time < 1 second) that users can interact with each running program`,
+      `Batch systems have response times under 1 millisecond for interactive video games`,
+      `Timesharing turns off CPU scheduling so one job runs until completion without interruption`
+    ],
+    correct: 1,
+    rationale: `Section 1.4 defines timesharing (multitasking) as a logical extension of batch systems where the CPU switches jobs so frequently—targeting response time < 1 second—that users interact with each job while it runs.`
+  },
+  {
+    id: 9,
+    topic: `struct`,
+    topicLabel: `OS Structure`,
+    prompt: `In a timesharing OS, what mechanism allows execution of processes that are not completely loaded in physical memory?`,
+    options: [
+      `Bootstrap firmware`,
+      `Distributed lock manager (DLM)`,
+      `Virtual memory`,
+      `Asymmetric clustering`
+    ],
+    correct: 2,
+    rationale: `Section 1.4 specifies that if processes do not fit in memory, swapping moves them in and out to run, while virtual memory allows the execution of processes that are not completely in memory.`
+  }
+];
+
+// ---------------------------------------------------------
+// Persistent Application State
+// ---------------------------------------------------------
+const appState = {
+  reviewedSections: [],
+  selectedLayer: `kernel`,
+  selectedUserView: `single`,
+  bootStep: 0,
+  archMode: `smp`,
+  execMode: `timesharing`,
+  quizAnswers: {},
+  quizFilter: `all`
+};
+
+let execCursor = 0;
+let execTimer = null;
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Fail gracefully in non-host environments
+    }
+  }
+}
+
+// ---------------------------------------------------------
+// Section Review Progress
+// ---------------------------------------------------------
+function toggleSectionReview(secId) {
+  const idx = appState.reviewedSections.indexOf(secId);
+  if (idx === -1) {
+    appState.reviewedSections.push(secId);
+  } else {
+    appState.reviewedSections.splice(idx, 1);
+  }
+  renderReviewButtons();
+  updateHeaderCounters();
+  persistState();
+}
+
+function renderReviewButtons() {
+  const ids = [`sec-1`, `sec-2`, `sec-3`, `sec-4`];
+  ids.forEach(function (id) {
+    const btn = document.getElementById(`btn-review-${id}`);
+    if (!btn) return;
+    const isDone = appState.reviewedSections.indexOf(id) !== -1;
+    btn.textContent = isDone ? `Reviewed` : `Mark Section Reviewed`;
+    btn.className = isDone ? `btn btn-primary btn-compact` : `btn btn-secondary btn-compact`;
+    btn.setAttribute(`aria-pressed`, isDone ? `true` : `false`);
+  });
+}
+
+function updateHeaderCounters() {
+  const secLabel = document.getElementById(`progress-sections-label`);
+  if (secLabel) {
+    secLabel.textContent = `Sections Reviewed: ${appState.reviewedSections.length} / 4`;
+  }
+  let correctCount = 0;
+  let answeredCount = 0;
+  QUIZ_QUESTIONS.forEach(function (q) {
+    if (Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id)) {
+      answeredCount++;
+      if (appState.quizAnswers[q.id] === q.correct) {
+        correctCount++;
+      }
+    }
+  });
+  const quizLabel = document.getElementById(`progress-quiz-label`);
+  if (quizLabel) {
+    quizLabel.textContent = `Quiz Mastery: ${correctCount} / 10 (${answeredCount} answered)`;
+  }
+  const bigScore = document.getElementById(`quiz-score-big`);
+  if (bigScore) {
+    bigScore.textContent = `${correctCount}/10`;
+  }
+}
+
+// ---------------------------------------------------------
+// Section 1: Layer Explorer & User View
+// ---------------------------------------------------------
+function selectLayer(layerKey) {
+  if (!LAYER_DATA[layerKey]) return;
+  appState.selectedLayer = layerKey;
+  renderLayerExplorer();
+  persistState();
+}
+
+function renderLayerExplorer() {
+  const btns = document.querySelectorAll(`.stack-btn`);
+  btns.forEach(function (btn) {
+    const isMatch = btn.getAttribute(`data-layer`) === appState.selectedLayer;
+    btn.classList.toggle(`is-active`, isMatch);
+  });
+  const panel = document.getElementById(`layer-detail-panel`);
+  if (!panel) return;
+  const info = LAYER_DATA[appState.selectedLayer];
+  let rowsHtml = ``;
+  info.points.forEach(function (pt) {
+    rowsHtml += `<div class="spec-row"><span class="label">${pt.key}</span><span>${pt.val}</span></div>`;
+  });
+  panel.innerHTML = `
+    <div style="display:grid; gap:var(--space-sm);">
+      <span class="label">${info.tag}</span>
+      <h3 class="subhead">${info.title}</h3>
+      <p class="prose">${info.summary}</p>
+      <div class="spec-list" style="margin-top:var(--space-xs);">${rowsHtml}</div>
+    </div>
+  `;
+}
+
+function selectUserView(viewKey) {
+  if (!USER_VIEW_DATA[viewKey]) return;
+  appState.selectedUserView = viewKey;
+  renderUserView();
+  persistState();
+}
+
+function renderUserView() {
+  const tabs = document.querySelectorAll(`[data-uview]`);
+  tabs.forEach(function (tab) {
+    tab.classList.toggle(`is-active`, tab.getAttribute(`data-uview`) === appState.selectedUserView);
+  });
+  const panel = document.getElementById(`user-view-panel`);
+  if (!panel) return;
+  const d = USER_VIEW_DATA[appState.selectedUserView];
+  panel.innerHTML = `
+    <div style="display:grid; gap:var(--space-sm);">
+      <span class="label">1.1.1 User View</span>
+      <h4 class="subhead">${d.label}</h4>
+      <div class="spec-list">
+        <div class="spec-row"><span class="label">Primary Goal</span><span><strong>${d.goal}</strong></span></div>
+        <div class="spec-row"><span class="label">Characteristics</span><span>${d.detail}</span></div>
+      </div>
+    </div>
+  `;
+}
+
+// ---------------------------------------------------------
+// Section 2: Boot Sequence Stepper
+// ---------------------------------------------------------
+function selectBootStep(idx) {
+  if (idx < 0 || idx >= BOOT_STEPS.length) return;
+  appState.bootStep = idx;
+  renderBootStepper();
+  persistState();
+}
+
+function stepBoot(delta) {
+  const next = appState.bootStep + delta;
+  if (next >= 0 && next < BOOT_STEPS.length) {
+    selectBootStep(next);
+  }
+}
+
+function renderBootStepper() {
+  const nodes = document.querySelectorAll(`[data-boot]`);
+  nodes.forEach(function (node) {
+    const idx = parseInt(node.getAttribute(`data-boot`), 10);
+    node.classList.toggle(`is-active`, idx === appState.bootStep);
+    node.classList.toggle(`is-done`, idx < appState.bootStep);
+  });
+  const prevBtn = document.getElementById(`btn-boot-prev`);
+  const nextBtn = document.getElementById(`btn-boot-next`);
+  if (prevBtn) prevBtn.disabled = appState.bootStep === 0;
+  if (nextBtn) nextBtn.disabled = appState.bootStep === BOOT_STEPS.length - 1;
+
+  const panel = document.getElementById(`boot-detail-panel`);
+  if (!panel) return;
+  const s = BOOT_STEPS[appState.bootStep];
+  panel.innerHTML = `
+    <span class="label">${s.step}</span>
+    <h3 class="subhead">${s.title}</h3>
+    <p class="prose">${s.body}</p>
+    <div class="callout-strip is-success">
+      <span class="label">Phase Outcome</span>
+      <span>${s.outcome}</span>
+    </div>
+  `;
+}
+
+// ---------------------------------------------------------
+// Section 3: Architecture Switcher & Vector Blueprints
+// ---------------------------------------------------------
+function selectArch(mode) {
+  if (!ARCH_DATA[mode]) return;
+  appState.archMode = mode;
+  renderArchitecture();
+  persistState();
+}
+
+function buildArchSvg(mode) {
+  if (mode === `single`) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" aria-hidden="true">
+        <rect x="190" y="24" width="140" height="64" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="260" y="52" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">CPU 0</text>
+        <text x="260" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-primary-container)">GENERAL-PURPOSE</text>
+
+        <line x1="260" y1="88" x2="260" y2="128" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="60" y1="128" x2="460" y2="128" stroke="var(--on-surface)" stroke-width="2"/>
+        <text x="455" y="120" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">SYSTEM BUS</text>
+
+        <line x1="120" y1="128" x2="120" y2="156" stroke="var(--on-surface)" stroke-width="2"/>
+        <rect x="55" y="156" width="130" height="54" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="120" y="180" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Main Memory</text>
+        <text x="120" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">RAM</text>
+
+        <line x1="370" y1="128" x2="370" y2="156" stroke="var(--on-surface)" stroke-width="2"/>
+        <rect x="275" y="156" width="190" height="54" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="370" y="180" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Special-Purpose I/O</text>
+        <text x="370" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">DISK / GPU CONTROLLERS</text>
+      </svg>
+    `;
+  }
+  if (mode === `amp`) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" aria-hidden="true">
+        <rect x="40" y="24" width="130" height="68" fill="var(--primary)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="105" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary)">Boss CPU</text>
+        <text x="105" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary)">SCHEDULES &amp; ASSIGNS</text>
+
+        <rect x="200" y="24" width="130" height="68" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="265" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Worker CPU 1</text>
+        <text x="265" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">ASSIGNED TASK A</text>
+
+        <rect x="355" y="24" width="130" height="68" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="420" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Worker CPU 2</text>
+        <text x="420" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">ASSIGNED TASK B</text>
+
+        <line x1="170" y1="58" x2="200" y2="58" stroke="var(--primary)" stroke-width="2"/>
+        <line x1="330" y1="58" x2="355" y2="58" stroke="var(--primary)" stroke-width="2"/>
+
+        <line x1="105" y1="92" x2="105" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="265" y1="92" x2="265" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="420" y1="92" x2="420" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="60" y1="132" x2="465" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+
+        <rect x="145" y="160" width="230" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <line x1="260" y1="132" x2="260" y2="160" stroke="var(--on-surface)" stroke-width="2"/>
+        <text x="260" y="185" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Shared Physical Memory</text>
+        <text x="260" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">TIGHTLY COUPLED</text>
+      </svg>
+    `;
+  }
+  if (mode === `smp`) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" aria-hidden="true">
+        <rect x="40" y="24" width="130" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="105" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">CPU 0 (Peer)</text>
+        <text x="105" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">ALL OS TASKS</text>
+
+        <rect x="195" y="24" width="130" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="260" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">CPU 1 (Peer)</text>
+        <text x="260" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">ALL OS TASKS</text>
+
+        <rect x="350" y="24" width="130" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="415" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">CPU 2 (Peer)</text>
+        <text x="415" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">ALL OS TASKS</text>
+
+        <line x1="105" y1="92" x2="105" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="260" y1="92" x2="260" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="415" y1="92" x2="415" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="60" y1="132" x2="465" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+
+        <rect x="145" y="160" width="230" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <line x1="260" y1="132" x2="260" y2="160" stroke="var(--on-surface)" stroke-width="2"/>
+        <text x="260" y="185" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Shared Physical Memory</text>
+        <text x="260" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">SYMMETRIC PEER ACCESS</text>
+      </svg>
+    `;
+  }
+  if (mode === `multicore`) {
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" aria-hidden="true">
+        <rect x="70" y="18" width="380" height="128" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+        <text x="90" y="38" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">SINGLE SILICON CHIP (LOW POWER)</text>
+
+        <rect x="92" y="54" width="155" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="169" y="84" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">Core 0</text>
+        <text x="169" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">REGISTERS + CACHE</text>
+
+        <rect x="273" y="54" width="155" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="350" y="84" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">Core 1</text>
+        <text x="350" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">REGISTERS + CACHE</text>
+
+        <line x1="247" y1="88" x2="273" y2="88" stroke="var(--primary)" stroke-width="3"/>
+        <text x="260" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)">FAST ON-CHIP INTERCONNECT</text>
+
+        <line x1="260" y1="146" x2="260" y2="170" stroke="var(--on-surface)" stroke-width="2"/>
+        <rect x="145" y="170" width="230" height="48" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="260" y="199" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Shared Main Memory</text>
+      </svg>
+    `;
+  }
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" aria-hidden="true">
+      <rect x="35" y="24" width="130" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+      <text x="100" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">Node A</text>
+      <text x="100" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">ACTIVE + DLM</text>
+
+      <rect x="195" y="24" width="130" height="68" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+      <text x="260" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">Node B</text>
+      <text x="260" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-primary-container)">ACTIVE / STANDBY</text>
+
+      <rect x="355" y="24" width="130" height="68" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+      <text x="420" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Node C</text>
+      <text x="420" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">MONITORING</text>
+
+      <line x1="165" y1="58" x2="195" y2="58" stroke="var(--primary)" stroke-width="2"/>
+      <line x1="325" y1="58" x2="355" y2="58" stroke="var(--primary)" stroke-width="2"/>
+
+      <line x1="100" y1="92" x2="100" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+      <line x1="260" y1="92" x2="260" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+      <line x1="420" y1="92" x2="420" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+      <line x1="60" y1="132" x2="460" y2="132" stroke="var(--on-surface)" stroke-width="2"/>
+
+      <line x1="260" y1="132" x2="260" y2="156" stroke="var(--on-surface)" stroke-width="2"/>
+      <rect x="120" y="156" width="280" height="54" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+      <text x="260" y="180" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="var(--on-surface)">Storage-Area Network (SAN)</text>
+      <text x="260" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">HIGH-AVAILABILITY SHARED STORAGE</text>
+    </svg>
+  `;
+}
+
+function renderArchitecture() {
+  const mode = appState.archMode;
+  const tabs = document.querySelectorAll(`[data-arch]`);
+  tabs.forEach(function (tab) {
+    tab.classList.toggle(`is-active`, tab.getAttribute(`data-arch`) === mode);
+  });
+  const rows = document.querySelectorAll(`[data-arch-row]`);
+  rows.forEach(function (row) {
+    row.classList.toggle(`is-highlighted`, row.getAttribute(`data-arch-row`) === mode);
+  });
+
+  const info = ARCH_DATA[mode];
+  const labelEl = document.getElementById(`arch-diagram-label`);
+  const badgeEl = document.getElementById(`arch-badge`);
+  const svgHost = document.getElementById(`arch-svg-host`);
+  const detailPanel = document.getElementById(`arch-detail-panel`);
+
+  if (labelEl) labelEl.textContent = info.label;
+  if (badgeEl) badgeEl.textContent = info.badge;
+  if (svgHost) svgHost.innerHTML = buildArchSvg(mode);
+  if (detailPanel) {
+    let rowsHtml = ``;
+    info.metrics.forEach(function (m) {
+      rowsHtml += `<div class="spec-row"><span class="label">${m.k}</span><span>${m.v}</span></div>`;
+    });
+    detailPanel.innerHTML = `
+      <span class="label">Architecture Breakdown</span>
+      <h3 class="subhead">${info.label}</h3>
+      <p class="prose">${info.desc}</p>
+      <div class="spec-list">${rowsHtml}</div>
+    `;
+  }
+}
+
+// ---------------------------------------------------------
+// Section 4: Multiprogramming & Timesharing Simulator
+// ---------------------------------------------------------
+function selectExecMode(mode) {
+  if (!EXEC_DATA[mode]) return;
+  appState.execMode = mode;
+  execCursor = 0;
+  renderExecution();
+  persistState();
+}
+
+function stepExecution() {
+  execCursor = (execCursor + 1) % 12;
+  renderExecution();
+}
+
+function toggleExecPlay() {
+  const btn = document.getElementById(`btn-exec-play`);
+  if (execTimer !== null) {
+    clearInterval(execTimer);
+    execTimer = null;
+    if (btn) btn.textContent = `Auto-Step`;
+  } else {
+    execTimer = setInterval(function () {
+      stepExecution();
+    }, 850);
+    if (btn) btn.textContent = `Pause`;
+  }
+}
+
+function renderExecution() {
+  const mode = appState.execMode;
+  const tabs = document.querySelectorAll(`[data-exec]`);
+  tabs.forEach(function (tab) {
+    tab.classList.toggle(`is-active`, tab.getAttribute(`data-exec`) === mode);
+  });
+
+  const data = EXEC_DATA[mode];
+  const track = document.getElementById(`exec-timeline`);
+  if (track) {
+    let html = ``;
+    data.slots.forEach(function (slot, idx) {
+      const curCls = idx === execCursor ? ` slot-is-current` : ``;
+      html += `<div class="timeline-slot ${slot.cls}${curCls}">${slot.t}</div>`;
+    });
+    track.innerHTML = html;
+  }
+
+  const currentSlot = data.slots[execCursor];
+  const r1 = document.getElementById(`ram-job-1`);
+  const r2 = document.getElementById(`ram-job-2`);
+  const r3 = document.getElementById(`ram-job-3`);
+  if (r1) r1.classList.toggle(`ram-active`, currentSlot.t === `J1` || currentSlot.t === `P1`);
+  if (r2) r2.classList.toggle(`ram-active`, currentSlot.t === `J2` || currentSlot.t === `P2`);
+  if (r3) r3.classList.toggle(`ram-active`, currentSlot.t === `J3` || currentSlot.t === `P3`);
+
+  const cap = document.getElementById(`exec-caption`);
+  if (cap) {
+    cap.innerHTML = `
+      <span class="label">${data.captionTitle} &middot; Quantum ${execCursor + 1} / 12 (${currentSlot.t})</span>
+      <p class="prose" style="font-size:0.9375rem;">${data.captionText}</p>
+    `;
+  }
+}
+
+// ---------------------------------------------------------
+// Section 5: 10-Question Interactive Quiz
+// ---------------------------------------------------------
+function setQuizFilter(filterKey) {
+  appState.quizFilter = filterKey;
+  renderQuiz();
+  persistState();
+}
+
+function selectQuizOption(qId, optIdx) {
+  appState.quizAnswers[qId] = optIdx;
+  renderQuiz();
+  updateHeaderCounters();
+  persistState();
+}
+
+function handleResetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to reset`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Quiz`;
+  appState.quizAnswers = {};
+  renderQuiz();
+  updateHeaderCounters();
+  persistState();
+}
+
+function renderQuiz() {
+  const filterTabs = document.querySelectorAll(`[data-qfilter]`);
+  filterTabs.forEach(function (tab) {
+    tab.classList.toggle(`is-active`, tab.getAttribute(`data-qfilter`) === appState.quizFilter);
+  });
+
+  const container = document.getElementById(`quiz-container`);
+  if (!container) return;
+
+  const filtered = QUIZ_QUESTIONS.filter(function (q) {
+    return appState.quizFilter === `all` || q.topic === appState.quizFilter;
+  });
+
+  const letters = [`A`, `B`, `C`, `D`];
+  let html = ``;
+
+  filtered.forEach(function (q) {
+    const hasAnswered = Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id);
+    const chosen = hasAnswered ? appState.quizAnswers[q.id] : -1;
+    const isCorrect = hasAnswered && chosen === q.correct;
+    const cardState = hasAnswered ? (isCorrect ? ` is-correct` : ` is-wrong`) : ``;
+
+    let optsHtml = ``;
+    q.options.forEach(function (optText, idx) {
+      let optCls = `quiz-opt`;
+      let statusTag = ``;
+      if (hasAnswered) {
+        if (idx === chosen && isCorrect) {
+          optCls += ` is-selected-correct`;
+          statusTag = `<span class="label" style="color:var(--tertiary);">Correct</span>`;
+        } else if (idx === chosen && !isCorrect) {
+          optCls += ` is-selected-wrong`;
+          statusTag = `<span class="label" style="color:var(--error);">Selected</span>`;
+        } else if (idx === q.correct && !isCorrect) {
+          optCls += ` is-revealed-answer`;
+          statusTag = `<span class="label" style="color:var(--tertiary);">Answer</span>`;
+        }
+      }
+      optsHtml += `
+        <button type="button" class="${optCls}" onclick="selectQuizOption(${q.id}, ${idx})">
+          <span class="opt-key">${letters[idx]}</span>
+          <span>${optText}</span>
+          <span>${statusTag}</span>
+        </button>
+      `;
+    });
+
+    let feedbackHtml = ``;
+    if (hasAnswered) {
+      const stripCls = isCorrect ? `callout-strip is-success` : `callout-strip is-error`;
+      const verdict = isCorrect ? `Correct Answer` : `Review Explanation`;
+      feedbackHtml = `
+        <div class="${stripCls}">
+          <span class="label">${verdict}</span>
+          <p class="prose" style="font-size:0.9375rem;">${q.rationale}</p>
+        </div>
+      `;
+    }
+
+    html += `
+      <article class="quiz-card${cardState}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <span class="label">Question ${q.id + 1} of 10</span>
+          <span class="course-tag">${q.topicLabel}</span>
+        </div>
+        <h3 class="subhead">${q.prompt}</h3>
+        <div class="quiz-options">${optsHtml}</div>
+        ${feedbackHtml}
+      </article>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+// ---------------------------------------------------------
+// Scroll Reveal Observer
+// ---------------------------------------------------------
+function setupScrollReveal() {
+  const targets = document.querySelectorAll(`.reveal-target`);
+  if (!(`IntersectionObserver` in window)) {
+    targets.forEach(function (el) { el.classList.add(`is-visible`); });
+    return;
+  }
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(`is-visible`);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  targets.forEach(function (el) { observer.observe(el); });
+}
+
+// ---------------------------------------------------------
+// Initialization with notebookAppApi
+// ---------------------------------------------------------
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (Array.isArray(saved.reviewedSections)) appState.reviewedSections = saved.reviewedSections;
+        if (saved.selectedLayer && LAYER_DATA[saved.selectedLayer]) appState.selectedLayer = saved.selectedLayer;
+        if (saved.selectedUserView && USER_VIEW_DATA[saved.selectedUserView]) appState.selectedUserView = saved.selectedUserView;
+        if (typeof saved.bootStep === `number` && saved.bootStep >= 0 && saved.bootStep < BOOT_STEPS.length) appState.bootStep = saved.bootStep;
+        if (saved.archMode && ARCH_DATA[saved.archMode]) appState.archMode = saved.archMode;
+        if (saved.execMode && EXEC_DATA[saved.execMode]) appState.execMode = saved.execMode;
+        if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+        if (typeof saved.quizFilter === `string`) appState.quizFilter = saved.quizFilter;
+      }
+    } catch (e) {
+      // Proceed with default state
+    }
+  }
+
+  renderReviewButtons();
+  renderLayerExplorer();
+  renderUserView();
+  renderBootStepper();
+  renderArchitecture();
+  renderExecution();
+  renderQuiz();
+  updateHeaderCounters();
+  setupScrollReveal();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, function () {
+  initApp();
+});
+</script>
+<script>
+// ===== MINECRAFT GAME LAYER =====
+(function () {
+  const $ = id => document.getElementById(id);
+  let ac;
+  function snd(f, d, t, v) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = t || 'square'; o.frequency.value = f; g.gain.value = v || .04; o.connect(g); g.connect(ac.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.stop(ac.currentTime + d); } catch (e) {} }
+  const sfx = { click: () => snd(220, .08), orb: () => { snd(660, .1, 'triangle', .06); setTimeout(() => snd(990, .12, 'triangle', .06), 80); }, hurt: () => snd(140, .3, 'sawtooth', .06), lvl: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => snd(f, .15, 'triangle', .06), i * 100)) };
+  const H = ['011000110', '111101111', '111111111', '111111111', '011111110', '001111100', '000111000', '000010000'];
+  const heart = c => { let r = ''; H.forEach((row, y) => [...row].forEach((v, x) => { if (v === '1') r += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>'; })); return '<svg viewBox="0 0 9 8" width="18" height="16" shape-rendering="crispEdges" fill="' + c + '" style="filter:drop-shadow(1px 1px 0 #000)">' + r + '</svg>'; };
+  const rev = id => appState.reviewedSections.indexOf(id) !== -1;
+  const ACH = [
+    { n: 'Taking Inventory', i: '⛏️', t: s => rev('sec-1') }, { n: 'Getting an Upgrade', i: '🗡️', t: s => rev('sec-2') },
+    { n: 'Acquire Hardware', i: '🏹', t: s => rev('sec-3') }, { n: 'Suit Up', i: '🛡️', t: s => rev('sec-4') },
+    { n: 'Monster Hunter', i: '🪓', t: s => s.c >= 1 }, { n: 'Enchanter', i: '📖', t: s => s.c >= 5 },
+    { n: 'Adventuring Time', i: '🧭', t: s => s.r === 4 }, { n: 'Diamonds!', i: '💎', t: s => s.a === 10 && s.hearts > 0 },
+    { n: 'Free the End', i: '🐉', t: s => s.c === 10 }
+  ];
+  function st() { let c = 0, a = 0; QUIZ_QUESTIONS.forEach(q => { if (q.id in appState.quizAnswers) { a++; if (appState.quizAnswers[q.id] === q.correct) c++; } }); const r = appState.reviewedSections.length; return { r, c, a, hearts: Math.max(0, 10 - 2 * (a - c)), xp: r * 100 + c * 60 }; }
+  let ready = false, have = null, lastLvl = null;
+  function toast(a) { const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = '<span class="ic">' + a.i + '</span><span><b>Advancement Made!</b>' + a.n + '</span>'; $('toasts').appendChild(d); setTimeout(() => d.remove(), 4300); }
+  function render() {
+    const s = st(), lvl = Math.floor(s.xp / 50);
+    let h = ''; for (let i = 0; i < 10; i++) h += heart(i < s.hearts ? '#e32424' : '#3b3b3b');
+    $('hud-hearts').innerHTML = h;
+    $('hud-lvl').textContent = 'LVL ' + lvl; $('hud-xpfill').style.width = (s.xp % 50) * 2 + '%';
+    const got = ACH.map(a => a.t(s));
+    $('hud-bar').innerHTML = ACH.map((a, k) => '<div class="slot' + (got[k] ? '' : ' locked') + '" title="' + a.n + '">' + a.i + '</div>').join('');
+    if (ready && have) { ACH.forEach((a, k) => { if (got[k] && !have[k]) toast(a); }); if (lastLvl !== null && lvl > lastLvl) sfx.lvl(); }
+    have = got; lastLvl = lvl;
+    const p1 = $('progress-sections-label'), p2 = $('progress-quiz-label');
+    if (p1) p1.textContent = 'Quests Complete: ' + s.r + ' / 4';
+    if (p2) p2.textContent = 'Diamonds: ' + s.c + ' / 10 (' + s.a + ' answered)';
+  }
+  const u0 = updateHeaderCounters; updateHeaderCounters = function () { u0(); render(); };
+  const r0 = renderReviewButtons; renderReviewButtons = function () { r0(); document.querySelectorAll('[id^="btn-review-"]').forEach(b => { b.textContent = b.getAttribute('aria-pressed') === 'true' ? 'Quest Complete ✔' : 'Complete Quest'; }); };
+  const t0 = toggleSectionReview; toggleSectionReview = function (id) { t0(id); sfx.click(); if (rev(id)) { sfx.orb(); pop('+100 XP'); } };
+  function pop(t) { const d = document.createElement('div'); d.className = 'xp-pop'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1300); }
+  function showDeath() { const s = st(); $('mc-death-txt').textContent = 'Score: ' + s.xp + ' XP — ' + s.c + ' correct answers'; $('mc-death').classList.add('show'); }
+  const q0 = selectQuizOption;
+  selectQuizOption = function (id, i) {
+    if (id in appState.quizAnswers || st().hearts === 0) return;
+    q0(id, i);
+    const q = QUIZ_QUESTIONS.find(x => x.id === id), ok = q && q.correct === i;
+    if (ok) { sfx.orb(); pop('+60 XP'); } else { sfx.hurt(); document.body.classList.add('hurt'); setTimeout(() => document.body.classList.remove('hurt'), 400); }
+    const s = st();
+    if (s.hearts === 0) setTimeout(showDeath, 900);
+    else if (s.a === 10) setTimeout(() => { $('mc-win-txt').textContent = 'Quiz complete: ' + s.c + ' / 10 correct\n' + s.xp + ' XP earned'; $('mc-win').classList.add('show'); sfx.lvl(); }, 900);
+  };
+  $('mc-respawn').onclick = function () { sfx.click(); appState.quizAnswers = {}; renderQuiz(); updateHeaderCounters(); persistState(); $('mc-death').classList.remove('show'); };
+  $('mc-cont').onclick = function () { sfx.click(); $('mc-win').classList.remove('show'); };
+  const sp = ['Kernel panic!', 'Also try Linux!', 'Now with 100% more RAM!', 'Hello, init!', 'Don\'t swap me!', 'Multicore!', 'Segfault-free!', 'Time-sharing is caring!'];
+  $('mc-splash-txt').textContent = sp[Math.floor(Math.random() * sp.length)];
+  $('mc-play').onclick = function () { sfx.click(); $('mc-splash').classList.remove('show'); };
+  document.title = 'OS Craft — CIT0623 Chapter 1';
+  render();
+  setTimeout(function () { render(); ready = true; if (st().hearts === 0) showDeath(); }, 900);
+})();
+</script>
+<script>
+// ===== AMBIENT MENU MUSIC (original, synthesized — soft piano-style loop) =====
+(function () {
+  let ac, master, started = false, muted = false, bar = 0, timer = null;
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const CH = [
+    { b: 36, t: [60, 64, 67, 71, 72, 76] }, { b: 33, t: [57, 60, 64, 67, 69, 72] },
+    { b: 41, t: [60, 65, 69, 64, 72, 77] }, { b: 43, t: [62, 67, 71, 64, 74, 79] }
+  ];
+  const BEAT = 0.95;
+  function note(m, t, dur, v) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = hz(m); o2.type = 'triangle'; o2.frequency.value = hz(m) * 2;
+    const g2 = ac.createGain(); g2.gain.value = .25;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
+  }
+  function playBar() {
+    const c = CH[bar % 4], t0 = ac.currentTime + .05;
+    note(c.b, t0, 4, .16); note(c.b + 12, t0 + BEAT * 2, 3, .07);
+    [0.5, 1, 1.5, 2.5, 3, 3.5].forEach((b, i) => {
+      if (Math.random() < .8) note(c.t[(i + bar * 2) % c.t.length] + (i % 3 === 2 ? 0 : 0), t0 + b * BEAT, 2.6, .09 + (i === 0 ? .03 : 0));
+    });
+    bar++;
+    timer = setTimeout(playBar, BEAT * 4 * 1000 - 60);
+  }
+  function start() {
+    if (started) return; started = true;
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = .5; master.connect(ac.destination);
+      const d = ac.createDelay(1); d.delayTime.value = .42; const fb = ac.createGain(); fb.gain.value = .38;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+      master.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(ac.destination);
+      playBar();
+    } catch (e) {}
+  }
+  ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, start, { capture: true, once: false }));
+  const btn = document.createElement('button');
+  btn.className = 'slot mute-btn'; btn.type = 'button'; btn.title = 'Music on/off'; btn.textContent = '🎵';
+  btn.onclick = function (e) {
+    e.stopPropagation(); start(); muted = !muted;
+    if (master) master.gain.value = muted ? 0 : .5;
+    btn.textContent = muted ? '🔇' : '🎵'; btn.style.opacity = muted ? .5 : 1;
+  };
+  document.getElementById('hud').appendChild(btn);
+  document.addEventListener('visibilitychange', function () { if (ac) { document.hidden ? ac.suspend() : ac.resume(); } });
+})();
+</script>
+</body>
+</html>
